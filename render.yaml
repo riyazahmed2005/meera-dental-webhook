@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meera-dental-webhook
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/calls.db
+      - key: SARVAM_SIGNING_SECRET
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+    disk:
+      name: meera-call-data
+      mountPath: /var/data
+      sizeGB: 1
